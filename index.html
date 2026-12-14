@@ -1,147 +1,280 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MTFZFHXZ6Y"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTFZFHXZ6Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-MTFZFHXZ6Y');
+  </script>
 
-  gtag('config', 'G-MTFZFHXZ6Y');
-</script>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Haris Momin — Data Science Portfolio</title>
-<meta name="description" content="Haris Momin — aspiring data scientist working with Python, SQL, Power BI and machine learning to turn raw data into real-world solutions." />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#070A0F" id="themeColorMeta" />
+  <title>Haris Momin - Portfolio</title>
+  <meta name="description"
+    content="Haris Momin — aspiring data scientist working with Python, SQL, Power BI and machine learning to turn raw data into real-world solutions." />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { }
+    })();
+  </script>
 
-<link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+  </div>
 
-<div class="shell">
+  <!-- Top Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#intro" class="brand" aria-label="Haris Momin Home">
+        <span class="brand-mark" aria-hidden="true">HM</span>
+        <span class="brand-text">
+          <span class="brand-name">Haris Momin</span>
+          <span class="brand-role">Aspiring Data Scientist</span>
+        </span>
+      </a>
 
-  <!-- Sidebar / Nav -->
-  <header id="sidebar">
-    <div class="sb-top">
-      <h1>Haris Momin</h1>
-      <p class="role">Aspiring Data Scientist</p>
-    </div>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <ul>
+          <li><a href="#intro" class="nav-link active" data-target="intro">INTRO</a></li>
+          <li><a href="#projects" class="nav-link" data-target="projects">PROJECTS</a></li>
+          <li><a href="#skills" class="nav-link" data-target="skills">SKILLS</a></li>
+          <li><a href="#certifications" class="nav-link" data-target="certifications">CERTIFICATIONS</a></li>
+          <li><a href="#contact" class="nav-link" data-target="contact">CONTACT</a></li>
+        </ul>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span class="hamburger-icon">☰</span>
-    </button>
+        <div class="mobile-nav-socials">
+          <a href="https://github.com/HariSMomiN" target="_blank" rel="noopener noreferrer"
+            aria-label="GitHub">GitHub</a>
+          <a href="https://www.linkedin.com/in/harismomin" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn">LinkedIn</a>
+          <a href="https://www.instagram.com/harismomin07/" target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram">Instagram</a>
+        </div>
+      </nav>
 
-    <nav id="siteNav">
-      <ul>
-        <li><a href="#intro" class="nav-link active" data-target="intro">INTRO</a></li>
-        <li><a href="#projects" class="nav-link" data-target="projects">PROJECTS</a></li>
-        <li><a href="#skills" class="nav-link" data-target="skills">SKILLS</a></li>
-        <li><a href="#contact" class="nav-link" data-target="contact">CONTACT</a></li>
-      </ul>
-    </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme"
+          aria-pressed="false">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+              </path>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+          <span class="theme-label" id="themeLabel">Dark</span>
+        </button>
 
-    <div class="sb-bottom">
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
-        <span class="dot"></span><span id="themeLabel">dark_mode</span>
-      </button>
-      <div class="sb-icons">
-        <!-- GitHub -->
-        <a href="https://github.com/HariSMomiN" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        </a>
+        <div class="header-socials">
+          <a href="https://github.com/HariSMomiN" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/harismomin" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/harismomin07/" target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.012-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+          </a>
+        </div>
 
-        <!-- LinkedIn -->
-        <a href="https://www.linkedin.com/in/harismomin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-
-        <!-- Instagram -->
-        <a href="https://www.instagram.com/harismomin07/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.012-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false"
+          aria-controls="siteNav">
+          <span class="hamburger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main class="container">
 
     <!-- Intro / Hero -->
-    <section id="intro" class="section">
-      <div class="section-card intro-layout">
+    <section id="intro" class="section hero-section">
+      <div class="hero-card spotlight-card">
+        <div class="hero-content">
+          <div class="hero-eyebrow reveal">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Aspiring Data Scientist</span>
+            <span class="eyebrow-sep" aria-hidden="true">•</span>
+            <span>DP-900 &amp; RHCSA Certified</span>
+          </div>
 
-        <div class="profile-pic-container reveal">
-          <img src="images/Image_Portfolio.jpeg" alt="Haris Momin" class="profile-pic" />
-        </div>
-
-        <div class="intro-text">
-          <h1 class="reveal">Hi, I'm Haris Momin</h1>
+          <h1 class="reveal">Hi, I'm <span class="gradient-text">Haris Momin</span></h1>
           <p class="tagline reveal">Turning raw data into decisions worth acting on.</p>
+
           <p class="bio reveal">
-            I enjoy transforming raw data into meaningful insights and building intelligent solutions that solve real-world problems.
-            My expertise includes Python, SQL (MySQL), Power BI, Pandas, NumPy, Scikit-learn, and data visualization. 
-            I also have a strong foundation in Linux system administration, backed by my Red Hat Certified System Administrator (RHCSA)
-            certification. I am continuously learning new technologies and working on projects 
-            that strengthen my analytical and problem-solving skills as I prepare for a career in data science.
+            Hello, my name is Haris Momin. I'm a final-year B.Tech student in Computer Science and Design
+            at Maharashtra Institute of Technology, Chhatrapati Sambhajinagar, and I'm aiming for a career in data
+            analytics and data science.
+            I'm comfortable with Python, SQL, and tools like Power BI and Tableau, and I use libraries like Pandas,
+            NumPy, Matplotlib.
+            I hold the Google Analytics Certification, Microsoft Azure Data Fundamentals (DP-900), and Red Hat Certified
+            System Administrator (RHCSA).
+            I enjoy turning raw data into insights that people can act on, and I'm looking for an opportunity to apply
+            these skills in a real-world setting.
           </p>
+
           <div class="hero-actions reveal">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="resume/Haris_Resume.pdf" class="btn btn-ghost" download>Download Resume</a>
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="resume/Haris_Momin_Resume.pdf" class="btn btn-secondary" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              <span>Download Resume</span>
+            </a>
             <a href="#contact" class="btn btn-ghost">Get in Touch</a>
           </div>
-        </div><!-- /.intro-text -->
+        </div>
 
-      </div><!-- /.section-card.intro-layout -->
+        <div class="hero-media reveal">
+          <div class="portrait-frame">
+            <div class="portrait-ring" aria-hidden="true"></div>
+            <img src="images/profilepicture.jpeg" alt="Haris Momin" class="profile-pic" />
+            <div class="portrait-chip">
+              <span class="chip-dot" aria-hidden="true"></span>
+              <span>Bhiwandi, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Projects -->
     <section id="projects" class="section">
-      <h2 class="reveal">PROJECTS</h2>
-      <p class="lede reveal">
-        A working set of projects spanning personal finance analytics, supply-chain intelligence, and
-        smart-city sustainability scoring.
-      </p>
+      <div class="section-head reveal">
+        <span class="section-index">01 // SELECTED WORK</span>
+        <h2>PROJECTS</h2>
+        <p class="lede">
+          A working set of projects spanning personal finance analytics, supply-chain intelligence, and
+          SQL data warehousing &amp; analytics.
+        </p>
+      </div>
 
       <div class="projects-grid">
 
-        <article class="project-card reveal">
-          <span class="status-badge live"><span class="dot"></span>LIVE</span>
+        <article class="project-card spotlight-card reveal">
+          <div class="card-top">
+            <span class="card-num">01</span>
+            <span class="status-badge live"><span class="dot"></span>LIVE</span>
+          </div>
           <h3>Personal Finance Tracker</h3>
           <div class="tech-tags">
             <span>Python</span><span>NumPy</span><span>Matplotlib</span>
           </div>
-          <p class="desc">Developed a Python-based personal finance tracking application to monitor income, expenses, and savings.</p>
-          <a class="card-link" href="https://github.com/HariSMomiN/Personal-Finance-Tracker" target="_blank" rel="noopener noreferrer">View Project →</a>
+          <p class="desc">Developed a Python-based personal finance tracking application to monitor income, expenses,
+            and savings.</p>
+          <a class="card-link" href="https://github.com/HariSMomiN/Personal-Finance-Tracker" target="_blank"
+            rel="noopener noreferrer">
+            <span>View Project</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
         </article>
 
-        <article class="project-card reveal">
-          <span class="status-badge live"><span class="dot"></span>LIVE</span>
+        <article class="project-card spotlight-card reveal">
+          <div class="card-top">
+            <span class="card-num">02</span>
+            <span class="status-badge live"><span class="dot"></span>LIVE</span>
+          </div>
           <h3>Supply-Chain Analytics Dashboard</h3>
           <div class="tech-tags">
             <span>Power BI</span>
           </div>
-          <p class="desc">Transformed raw supply chain data into actionable business insights — enabling stakeholders to monitor product movement, optimize inventory, improve supplier performance, and support data-driven decision-making.</p>
-          <a class="card-link" href="https://github.com/HariSMomiN" target="_blank" rel="noopener noreferrer">View Project →</a>
+          <p class="desc">Transformed raw supply chain data into actionable business insights — enabling stakeholders
+            to monitor product movement, optimize inventory, improve supplier performance, and support data-driven
+            decision-making.</p>
+          <a class="card-link" href="https://github.com/HariSMomiN" target="_blank" rel="noopener noreferrer">
+            <span>View Project</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
         </article>
 
-        <article class="project-card reveal">
-          <span class="status-badge progress"><span class="dot"></span>IN PROGRESS</span>
-          <h3>Urban Sustainability Assessment System</h3>
-          <div class="tech-tags">
-            <span>Smart City</span><span>Sustainability Scoring</span>
+        <article class="project-card spotlight-card reveal">
+          <div class="card-top">
+            <span class="card-num">03</span>
+            <span class="status-badge live"><span class="dot"></span>LIVE</span>
           </div>
-          <p class="desc">A data-driven web application for smart city planning and sustainability scoring.</p>
-          <a class="card-link" href="https://github.com/HariSMomiN" target="_blank" rel="noopener noreferrer">View Project →</a>
+          <h3>SQL Data Warehouse Project (Part 1)</h3>
+          <div class="tech-tags">
+            <span>T-SQL</span><span>SQL Server (SSMS)</span><span>Data Warehousing</span><span>ETL</span>
+          </div>
+          <p class="desc">Designed and built a SQL Server data warehouse using T-SQL in SSMS, integrating raw datasets
+            through ETL workflows, data cleansing, and dimensional modeling to prepare analytics-ready tables.</p>
+          <a class="card-link" href="https://github.com/HariSMomiN/sql-data-warehouse-and-analytics-project"
+            target="_blank" rel="noopener noreferrer">
+            <span>View Project</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
         </article>
 
-        <article class="project-card placeholder reveal">
-          <span class="status-badge progress"><span class="dot"></span>IN PROGRESS</span>
-          <h3>Next Project</h3>
-          <p class="desc">Reserved slot — details coming soon.</p>
+        <article class="project-card spotlight-card reveal">
+          <div class="card-top">
+            <span class="card-num">04</span>
+            <span class="status-badge progress"><span class="dot"></span>IN PROGRESS</span>
+          </div>
+          <h3>SQL Data Analytics Project (Part 2)</h3>
+          <div class="tech-tags">
+            <span>T-SQL</span><span>SQL Server (SSMS)</span><span>Data Analytics</span>
+          </div>
+          <p class="desc">Building on the data warehouse using T-SQL in SSMS to perform exploratory data analysis,
+            complex joins and aggregations, and KPI reporting to uncover actionable business trends.</p>
+          <a class="card-link" href="https://github.com/HariSMomiN/sql-data-warehouse-and-analytics-project"
+            target="_blank" rel="noopener noreferrer">
+            <span>View Project</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
         </article>
 
       </div>
@@ -149,19 +282,43 @@
 
     <!-- Skills -->
     <section id="skills" class="section">
-      <h2 class="reveal">SKILLS</h2>
-      <p class="lede reveal">The languages, libraries, and tools I use to move from raw data to a finished, decision-ready output.</p>
+      <div class="section-head reveal">
+        <span class="section-index">02 // TOOLKIT</span>
+        <h2>SKILLS</h2>
+        <p class="lede">The languages, libraries, and tools I use to move from raw data to a finished,
+          decision-ready output.</p>
+      </div>
 
       <div class="skills-grid">
-        <div class="skill-card reveal">
-          <span class="skill-label">Languages</span>
+        <div class="skill-card spotlight-card reveal">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </span>
+            <span class="skill-label">Languages</span>
+          </div>
           <ul>
             <li>Python</li>
-            <li>SQL (MySQL)</li>
+            <li>SQL (T-SQL, MySQL)</li>
           </ul>
         </div>
-        <div class="skill-card reveal">
-          <span class="skill-label">Libraries</span>
+
+        <div class="skill-card spotlight-card reveal">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+            </span>
+            <span class="skill-label">Libraries</span>
+          </div>
           <ul>
             <li>Pandas</li>
             <li>NumPy</li>
@@ -169,16 +326,40 @@
             <li>Matplotlib</li>
           </ul>
         </div>
-        <div class="skill-card reveal">
-          <span class="skill-label">Tools &amp; Platforms</span>
+
+        <div class="skill-card spotlight-card reveal">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </span>
+            <span class="skill-label">Tools &amp; Platforms</span>
+          </div>
           <ul>
             <li>Power BI</li>
+            <li>SQL Server (SSMS)</li>
             <li>MySQL</li>
             <li>Jupyter Notebook</li>
           </ul>
         </div>
-        <div class="skill-card reveal">
-          <span class="skill-label">Core Concepts</span>
+
+        <div class="skill-card spotlight-card reveal">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                  d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83">
+                </path>
+              </svg>
+            </span>
+            <span class="skill-label">Core Concepts</span>
+          </div>
           <ul>
             <li>Machine Learning</li>
             <li>Data Analytics</li>
@@ -187,75 +368,171 @@
       </div>
     </section>
 
+    <!-- Certifications -->
+    <section id="certifications" class="section">
+      <div class="section-head reveal">
+        <span class="section-index">03 // CREDENTIALS</span>
+        <h2>CERTIFICATIONS</h2>
+        <p class="lede">Industry-recognized certifications validating my foundation in cloud data platforms,
+          analytics measurement, and Linux system administration.</p>
+      </div>
+
+      <div class="certs-grid">
+        <article class="cert-card spotlight-card reveal">
+          <div class="cert-top">
+            <span class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+            </span>
+            <span class="cert-badge">DP-900</span>
+          </div>
+          <h3>Microsoft Certified: Azure Data Fundamentals</h3>
+          <p class="cert-issuer">Microsoft</p>
+          <p class="desc">Validated foundational knowledge of core data concepts, relational and non-relational data,
+            and analytics workloads on Microsoft Azure.</p>
+        </article>
+
+        <article class="cert-card spotlight-card reveal">
+          <div class="cert-top">
+            <span class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="m19 9-5 5-4-4-3 3"></path>
+              </svg>
+            </span>
+            <span class="cert-badge">2026</span>
+          </div>
+          <h3>Google Analytics Certification</h3>
+          <p class="cert-issuer">Google</p>
+          <p class="desc">Demonstrated proficiency in Google Analytics measurement, event tracking, reporting, and
+            extracting actionable user behavior insights.</p>
+        </article>
+
+        <article class="cert-card spotlight-card reveal">
+          <div class="cert-top">
+            <span class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m7 10 3 3-3 3"></path>
+                <line x1="12" y1="16" x2="17" y2="16"></line>
+              </svg>
+            </span>
+            <span class="cert-badge">RHCSA</span>
+          </div>
+          <h3>Red Hat Certified System Administrator (RHCSA)</h3>
+          <p class="cert-issuer">Red Hat</p>
+          <p class="desc">Hands-on certification in Linux system administration, file systems, permissions, process
+            management, and system security.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- Contact -->
     <section id="contact" class="section">
-      <div class="section-card">
-        <h2 class="reveal">Get in Touch</h2>
-        <p class="lede reveal">Have a project, internship, or collaboration in mind? Send a message and I'll get back to you.</p>
+      <div class="section-card spotlight-card">
+        <div class="section-head reveal">
+          <span class="section-index">04 // CONNECT</span>
+          <h2>Get in Touch</h2>
+          <p class="lede">Have a project, internship, or collaboration in mind? Send a message and I'll get back
+            to you.</p>
+        </div>
 
         <div class="contact-grid">
           <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/mkjwwzpy" method="POST">
             <div class="field-row">
               <div class="field">
                 <label for="name">Name</label>
-                <input type="text" name="name" id="name" required placeholder="Your Name" />
+                <input type="text" name="name" id="name" required autocomplete="name" placeholder="Your Name" />
               </div>
               <div class="field">
                 <label for="email">Email</label>
-                <input type="email" name="email" id="email" required placeholder="your.email@example.com" />
+                <input type="email" name="email" id="email" required autocomplete="email"
+                  placeholder="your.email@example.com" />
               </div>
             </div>
             <div class="field">
               <label for="message">Message</label>
-              <textarea name="message" id="message" rows="5" required placeholder="Write your message here..."></textarea>
+              <textarea name="message" id="message" rows="5" required
+                placeholder="Write your message here..."></textarea>
             </div>
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Send Message</button>
-              <span class="form-note" id="formStatus">Stored securely, you'll get a response soon.</span>
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                <span>Send Message</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+              <span class="form-note" id="formStatus" role="status" aria-live="polite">Stored securely, you'll get a
+                response soon.</span>
             </div>
           </form>
 
-          <div class="contact-info reveal">
+          <aside class="contact-info reveal">
             <div class="info-block">
-              <span class="skill-label">Address</span>
+              <span class="info-label">Address</span>
               <p>Bhiwandi, Maharashtra, India.</p>
             </div>
             <div class="info-block">
-              <span class="skill-label">Email</span>
-              <a href="mailto:harismomin2005@gmail.com">harismomin2005@gmail.com</a>
+              <span class="info-label">Email</span>
+              <div class="email-row">
+                <a href="mailto:harismomin2005@gmail.com">harismomin2005@gmail.com</a>
+                <button type="button" class="copy-btn" id="copyEmailBtn" data-copy="harismomin2005@gmail.com"
+                  aria-label="Copy email address">
+                  Copy
+                </button>
+              </div>
             </div>
             <div class="info-block">
-              <span class="skill-label">Phone</span>
-              <p>+91 8983710488</p>
+              <span class="info-label">Phone</span>
+              <a href="tel:+918983710488">+91 8983710488</a>
             </div>
             <div class="info-block">
-              <span class="skill-label">Social</span>
+              <span class="info-label">Social</span>
               <div class="icon-row">
                 <a href="https://github.com/HariSMomiN" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                  <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                  </svg>
                 </a>
-                <a href="https://www.linkedin.com/in/harismomin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                  <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                <a href="https://www.linkedin.com/in/harismomin" target="_blank" rel="noopener noreferrer"
+                  aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                  </svg>
                 </a>
-                <a href="https://www.instagram.com/harismomin07/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                  <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.012-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <a href="https://www.instagram.com/harismomin07/" target="_blank" rel="noopener noreferrer"
+                  aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.012-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                  </svg>
                 </a>
               </div>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
 
   </main>
-</div>
 
-<footer>
-  <span>© <span id="year"></span> Haris Momin</span>
-  <span>Data Science &amp; Machine Learning</span>
-</footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Haris Momin</span>
+      <span>Data Science &amp; Machine Learning</span>
+    </div>
+  </footer>
 
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
+
 </html>
